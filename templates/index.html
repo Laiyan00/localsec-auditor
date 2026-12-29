@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalSec Auditor - Local Development Security Scanner</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <h1>LocalSec Auditor</h1>
+            </div>
+            <p class="subtitle">Auditor Konfigurasi Keamanan Dasar Server Development Lokal (<code>localhost</code>)</p>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- Target Input Section -->
+        <section class="card scan-card">
+            <h2>Mulai Audit Keamanan</h2>
+            <form id="scan-form" class="scan-form">
+                <div class="input-group">
+                    <label for="target_url">Target URL Lokal</label>
+                    <div class="input-row">
+                        <input type="text" id="target_url" name="target_url" placeholder="http://127.0.0.1:5000 atau http://localhost/proyek-saya" required autocomplete="off">
+                        <button type="submit" id="scan-btn" class="btn btn-primary">
+                            <span class="btn-text">Jalankan Scan</span>
+                            <span class="spinner" hidden></span>
+                        </button>
+                    </div>
+                    <small class="help-text">⚠️ Hanya mengizinkan hostname <code>localhost</code>, <code>127.0.0.1</code>, atau <code>::1</code>.</small>
+                </div>
+            </form>
+            <div id="error-alert" class="alert alert-error" hidden></div>
+        </section>
+
+        <!-- Audit Result Dashboard -->
+        <section id="result-section" class="result-section" hidden>
+            <div class="result-header-card card">
+                <div class="score-overview">
+                    <div class="score-display">
+                        <div id="score-circle" class="score-circle">
+                            <span id="score-val">100</span>
+                            <span class="score-max">/100</span>
+                        </div>
+                        <div class="score-meta">
+                            <h3>Hasil Audit Target</h3>
+                            <p id="result-target-url" class="target-url-badge">-</p>
+                            <div id="score-delta-badge" class="delta-badge" hidden>Selisih: <span id="delta-val">0</span></div>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <a id="export-md-btn" href="#" class="btn btn-secondary" target="_blank">📥 Unduh Laporan .md</a>
+                    </div>
+                </div>
+
+                <div class="summary-pills">
+                    <div class="pill pill-high">High: <span id="count-high">0</span></div>
+                    <div class="pill pill-medium">Medium: <span id="count-medium">0</span></div>
+                    <div class="pill pill-low">Low: <span id="count-low">0</span></div>
+                    <div class="pill pill-pass">Pass: <span id="count-pass">0</span></div>
+                </div>
+            </div>
+
+            <!-- Findings Filter & List -->
+            <div class="card findings-card">
+                <div class="findings-header">
+                    <h3>Daftar Temuan & Remidiasi</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Semua</button>
+                        <button class="filter-btn" data-filter="High">High</button>
+                        <button class="filter-btn" data-filter="Medium">Medium</button>
+                        <button class="filter-btn" data-filter="Low">Low</button>
+                        <button class="filter-btn" data-filter="Pass">Pass</button>
+                    </div>
+                </div>
+
+                <div id="findings-container" class="findings-list">
+                    <!-- Dinamis render via app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="card history-card">
+            <div class="history-header">
+                <h3>Riwayat Audit Terbaru</h3>
+                <button id="refresh-history-btn" class="btn btn-sm btn-outline">🔄 Refresh</button>
+            </div>
+            <div class="table-responsive">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Target URL</th>
+                            <th>Skor</th>
+                            <th>Ringkasan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <tr>
+                            <td colspan="5" class="text-center">Memuat riwayat...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>&copy; 2026 LocalSec Auditor &bull; Alat Audit Khusus Server Development Lokal (Localhost Only)</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
